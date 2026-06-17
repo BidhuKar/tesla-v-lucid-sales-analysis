@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla vs Lucid: EV Sales & Financial Analysis | Portfolio Dashboard by Bidhu Kar</title>
+    <meta name="description"
+        content="An interactive, data-driven analysis of Tesla vs Lucid EV deliveries, ASPs, margins, R&D intensity, workforce productivity, and market valuations (2019-2025).">
+
+    <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS DESIGN SYSTEM & VARIABLES - ZEN MODE */
+        :root {
+            /* Warm Light HSL Theme Colors */
+            --bg-color: hsl(35, 30%, 96%);
+            --card-bg: hsla(35, 30%, 100%, 0.75);
+            --border-color: hsla(35, 12%, 80%, 0.4);
+
+            --text-primary: hsl(35, 25%, 15%);
+            --text-secondary: hsl(35, 12%, 40%);
+            --text-muted: hsl(35, 8%, 60%);
+
+            --tesla-red: hsl(355, 60%, 45%);
+            --tesla-red-glow: hsla(355, 60%, 45%, 0.15);
+            --lucid-gold: hsl(38, 55%, 45%);
+            --lucid-gold-glow: hsla(38, 55%, 45%, 0.15);
+            --lucid-navy: hsl(210, 30%, 25%);
+
+            --primary-accent: hsl(145, 20%, 40%);
+            /* Soft Sage Green */
+            --accent-glow: hsla(145, 20%, 40%, 0.15);
+            --success: hsl(145, 45%, 38%);
+            --warning: hsl(38, 70%, 42%);
+
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --glass-blur: blur(12px);
+        }
+
+        .brand-logo-inline {
+            display: inline-block;
+            vertical-align: middle;
+            fill: currentColor;
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo-inline.tesla-logo-svg {
+            width: 14px;
+            height: 14px;
+            margin-right: 6px;
+        }
+
+        .brand-logo-inline.lucid-logo-svg {
+            width: 42px;
+            height: 10px;
+            margin-right: 6px;
+        }
+
+        .brand-logo-img {
+            display: inline-block;
+            vertical-align: middle;
+            height: auto;
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo-img.tesla-logo-img-style {
+            width: 65px;
+            margin-right: 6px;
+        }
+
+        .brand-logo-img.lucid-logo-img-style {
+            width: 70px;
+            margin-right: 6px;
+        }
+
+        .summary-pill .tesla-logo-img-style {
+            width: 50px;
+        }
+
+        .summary-pill .lucid-logo-img-style {
+            width: 55px;
+        }
+
+        .badge-company .tesla-logo-img-style {
+            width: 42px;
+            margin-right: 0;
+        }
+
+        .badge-company .lucid-logo-img-style {
+            width: 48px;
+            margin-right: 0;
+        }
+
+        /* CORE STYLING */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 15%, hsla(200, 40%, 90%, 0.6) 0%, transparent 40%),
+                /* Soft sky blue */
+                radial-gradient(circle at 85% 25%, hsla(12, 50%, 93%, 0.6) 0%, transparent 45%),
+                /* Peach/sand clouds */
+                radial-gradient(circle at 50% 85%, hsla(135, 25%, 91%, 0.6) 0%, transparent 50%);
+            /* Sage mountain base */
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .outfit-font {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* LAYOUT CONTAINERS */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* HEADER SECTION */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .brand-logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 2.1rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .project-title i {
+            color: var(--tesla-red);
+            margin-right: 0.25rem;
+        }
+
+        .tesla-header-logo {
+            height: 28px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .lucid-header-logo {
+            height: 18px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .project-vs-span {
+            font-weight: 300;
+            opacity: 0.6;
+            margin: 0 6px;
+            font-size: 1.4rem;
+            font-family: 'Outfit', sans-serif;
+            vertical-align: middle;
+        }
+
+        .project-title-suffix {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        .project-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-top: 0.4rem;
+            font-weight: 400;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 4px 10px rgba(120, 110, 90, 0.03);
+        }
+
+        .btn-link:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: hsla(35, 20%, 60%, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(120, 110, 90, 0.08);
+        }
+
+        .btn-link.primary-btn {
+            background: linear-gradient(135deg, var(--primary-accent), hsl(145, 20%, 35%));
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        .btn-link.primary-btn:hover {
+            box-shadow: 0 6px 20px var(--accent-glow);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* HERO EXECUTIVE SUMMARY */
+        .summary-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 12px 40px rgba(120, 110, 90, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--tesla-red), var(--lucid-gold));
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-text h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--text-primary), hsl(35, 15%, 35%));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .summary-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .summary-pill-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .summary-pill {
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 6px rgba(120, 110, 90, 0.02);
+        }
+
+        .summary-pill.tesla-pill {
+            color: var(--tesla-red);
+            border-color: rgba(227, 25, 55, 0.15);
+            background: rgba(227, 25, 55, 0.04);
+        }
+
+        .summary-pill.lucid-pill {
+            color: var(--lucid-gold);
+            border-color: rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.04);
+        }
+
+        .summary-highlight-stats {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 14px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .highlight-stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .highlight-stat-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .highlight-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .highlight-stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .up-trend {
+            color: var(--success);
+        }
+
+        .down-trend {
+            color: var(--tesla-red);
+        }
+
+        /* KPI INTERACTIVE CARD GRID */
+        .kpi-section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .year-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.3rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .year-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+        }
+
+        .year-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .year-btn.active {
+            background: var(--primary-accent);
+            color: white;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            backdrop-filter: var(--glass-blur);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 220px;
+            box-shadow: 0 8px 24px rgba(120, 110, 90, 0.04);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: hsla(35, 20%, 60%, 0.6);
+            box-shadow: 0 12px 30px rgba(120, 110, 90, 0.08);
+        }
+
+        .kpi-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kpi-icon {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .kpi-comparative-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .kpi-company-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .company-label-tag {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .kpi-number {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+        }
+
+        .kpi-footer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0, 0, 0, 0.03);
+            padding-top: 0.75rem;
+            margin-top: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ANALYSIS CHARTS TAB SYSTEM */
+        .chart-tabs-section {
+            margin-bottom: 4rem;
+        }
+
+        .tab-menu {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-accent);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-accent);
+            box-shadow: 0 -2px 8px var(--accent-glow);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .pane-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 992px) {
+            .pane-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-wrapper {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(120, 110, 90, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .chart-wrapper:hover {
+            transform: scale(1.01);
+            box-shadow: 0 12px 35px rgba(120, 110, 90, 0.08);
+        }
+
+        .chart-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .commentary-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .commentary-title {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .commentary-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-accent);
+        }
+
+        .commentary-body {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .commentary-body p {
+            margin-bottom: 1rem;
+        }
+
+        .insight-box {
+            background: rgba(255, 255, 255, 0.5);
+            border-left: 3px solid var(--primary-accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(120, 110, 90, 0.02);
+        }
+
+        .insight-box h4 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .insight-box p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* DATA TABLE SECTION */
+        .table-section {
+            margin-bottom: 5rem;
+        }
+
+        .table-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 8px 30px rgba(120, 110, 90, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            padding: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.4);
+            color: var(--text-primary);
+        }
+
+        .badge-company {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-company.tesla-badge {
+            background: rgba(227, 25, 55, 0.06);
+            color: hsl(355, 60%, 45%);
+            border: 1px solid rgba(227, 25, 55, 0.2);
+        }
+
+        .badge-company.lucid-badge {
+            background: rgba(212, 160, 50, 0.06);
+            color: hsl(38, 55%, 45%);
+            border: 1px solid rgba(212, 160, 50, 0.2);
+        }
+
+        /* FOOTER & PROFILE */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-nav {
+                justify-content: center;
+            }
+        }
+
+        .footer-profile {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 576px) {
+            .footer-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tesla-red), var(--lucid-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 4px 12px rgba(120, 110, 90, 0.1);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .profile-info h3 {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-links {
+                align-items: center;
+            }
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-nav a:hover {
+            color: var(--primary-accent);
+        }
+
+        .copyright-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #constellation-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .zen-background-graphic {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85vh;
+            height: 85vh;
+            max-width: 850px;
+            max-height: 850px;
+            background-image: url('data/processed/zen_landscape.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.12; /* Very soft and subtle watermark, perfect for Zen mode! */
+            pointer-events: none;
+            z-index: -2;
+            filter: blur(1px);
+        }
+
+        /* PIPELINE MODAL SYSTEM */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(35, 30, 25, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: hsla(35, 30%, 98%, 0.96);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            max-height: 700px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 60px rgba(70, 60, 50, 0.15);
+            padding: 2.5rem;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            color: var(--text-primary);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-shrink: 0;
+        }
+
+        .modal-title-group h2 {
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-title-group p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .close-btn {
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-body-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            flex-grow: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1.2fr 1fr;
+                overflow-y: auto;
+            }
+        }
+
+        .pipeline-viz-container {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pipeline-details-panel {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            overflow-y: auto;
+            transition: var(--transition-smooth);
+        }
+
+        /* Pipeline Interactive SVG Elements */
+        .pipeline-node {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-node:hover, .pipeline-node.active {
+            filter: drop-shadow(0 4px 10px rgba(145, 20, 40, 0.15));
+        }
+
+        .pipeline-node rect {
+            transition: all 0.3s ease;
+            fill: #ffffff;
+            stroke: var(--border-color);
+        }
+
+        .pipeline-node:hover rect, .pipeline-node.active rect {
+            fill: hsla(35, 30%, 99%, 1);
+            stroke: var(--primary-accent);
+            stroke-width: 2px;
+        }
+
+        .pipeline-node circle {
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-node:hover circle, .pipeline-node.active circle {
+            fill: var(--primary-accent);
+        }
+
+        .pipeline-node:hover div i, .pipeline-node.active div i {
+            color: #ffffff !important;
+        }
+
+        .pipeline-arrow {
+            stroke-dasharray: 6;
+            animation: dash 30s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+
+        /* Detail Panel Sub-elements */
+        .detail-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .detail-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .detail-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 8px;
+            padding: 0.75rem;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            line-height: 1.5;
+        }
+
+        .detail-meta strong {
+            color: var(--text-secondary);
+        }
+
+        .detail-files-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .detail-files-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .detail-file-item a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--primary-accent);
+            font-weight: 500;
+        }
+
+        .detail-file-item a:hover {
+            color: hsl(145, 20%, 30%);
+            text-decoration: underline;
+        }
+
+        #dbt-stack-pill {
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        #dbt-stack-pill:hover {
+            background: var(--accent-glow);
+            border-color: var(--primary-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Constellation Canvas -->
+    <canvas id="constellation-canvas"></canvas>
+    
+    <!-- Zen Landscape Background Watermark -->
+    <div class="zen-background-graphic"></div>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header id="main-header">
+            <div class="brand-logo-area">
+                <h1 class="project-title">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo" class="brand-logo-img tesla-logo-img-style" style="width: 55px; height: auto; margin: 0 4px; vertical-align: middle;">
+                    <span class="project-vs-span">vs</span>
+                    <img src="data/processed/lucid_logo.png" alt="Lucid Logo" class="brand-logo-img lucid-logo-img-style" style="width: 60px; height: auto; margin: 0 4px; vertical-align: middle;">
+                    <span class="project-title-suffix">EV Analysis</span>
+                </h1>
+                <p class="project-subtitle">Strategic Financial & Operational Benchmarking (2019–2025)</p>
+            </div>
+            <div class="social-links" id="social-nav">
+                <a href="https://github.com/BidhuKar/tesla-v-lucid-sales-analysis" target="_blank"
+                    class="btn-link primary-btn" id="link-repo"><i class="fa-brands fa-github"></i> Project Repo</a>
+                <a href="https://github.com/BidhuKar" target="_blank" class="btn-link" id="link-github"><i
+                        class="fa-brands fa-github"></i> Profile</a>
+                <a href="https://www.linkedin.com/in/bidhu-kar/" target="_blank" class="btn-link" id="link-linkedin"><i
+                        class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+            </div>
+        </header>
+
+        <!-- EXECUTIVE SUMMARY HERO -->
+        <section class="summary-card" id="executive-summary">
+            <div class="summary-grid">
+                <div class="summary-text">
+                    <h2>Executive Summary: Volume Edge vs. Luxury Edge</h2>
+                    <p>
+                        In this analysis, we examine the automotive market curves of Tesla, Inc. and Lucid Group, Inc.
+                        over a six-year horizon. While Tesla represents massive economies of scale and aggressive
+                        vertical integration, Lucid is leveraging a high-tier luxury playbook backed by superior
+                        engineering efficiency (e.g. range/kWh) but hindered by extreme capital expenditure
+                        requirements.
+                    </p>
+                    <p>
+                        Through unified data compilation across python notebooks, SQLite queries, and visualizations,
+                        this study outlines the margins, ASP compressions, workforce productivity differentials, and
+                        capital efficiency trends defining their paths.
+                    </p>
+                    <div class="summary-pill-container">
+                        <span class="summary-pill tesla-pill">
+                            <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                class="brand-logo-img tesla-logo-img-style">
+                            Tesla: 1.79M Deliveries (2024)
+                        </span>
+                        <span class="summary-pill lucid-pill">
+                            <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                class="brand-logo-img lucid-logo-img-style">
+                            $79K ASP (2024)
+                        </span>
+                        <span class="summary-pill" id="dbt-stack-pill" onclick="openPipelineModal()"><i class="fa-solid fa-database"></i> dbt-Unified SQL & Python Stack</span>
+                    </div>
+                </div>
+
+                <div class="summary-highlight-stats" id="quick-facts">
+                    <div class="highlight-stat-item">
+                        <span class="highlight-stat-label">ASP Premium Moat (2024)</span>
+                        <span class="highlight-stat-value" style="color: var(--lucid-gold);">Lucid +44.5%</span>
+                    </div>
+                    <div class="highlight-stat-item">
+                        <span class="highlight-stat-label">Tesla Growth Trend (2024)</span>
+                        <span class="highlight-stat-value down-trend"><i class="fa-solid fa-arrow-trend-down"></i> -1.1%
+                            YoY</span>
+                    </div>
+                    <div class="highlight-stat-item">
+                        <span class="highlight-stat-label">Lucid Growth Trend (2024)</span>
+                        <span class="highlight-stat-value up-trend"><i class="fa-solid fa-arrow-trend-up"></i> +70.7%
+                            YoY</span>
+                    </div>
+                    <div class="highlight-stat-item">
+                        <span class="highlight-stat-label">Workforce Efficiency Ratio</span>
+                        <span class="highlight-stat-value" style="color: var(--tesla-red);">Tesla 10.2x</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE KPI SECTION -->
+        <section class="kpi-section" id="kpi-dashboard">
+            <div class="kpi-section-title">
+                <h2>Interactive Metric Comparison</h2>
+                <div class="year-selector" id="year-filters">
+                    <button class="year-btn" onclick="updateYear(2021)">2021</button>
+                    <button class="year-btn" onclick="updateYear(2022)">2022</button>
+                    <button class="year-btn" onclick="updateYear(2023)">2023</button>
+                    <button class="year-btn active" onclick="updateYear(2024)">2024</button>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+
+                <!-- KPI 1: DELIVERIES -->
+                <div class="kpi-card" id="kpi-deliveries">
+                    <div class="kpi-card-header">
+                        <span class="kpi-title">Total Deliveries</span>
+                        <div class="kpi-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                    </div>
+                    <div class="kpi-comparative-container">
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                    class="brand-logo-img tesla-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-del-tesla">1,789,226</span>
+                        </div>
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                    class="brand-logo-img lucid-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-del-lucid">10,241</span>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span>Unit Volume Delivered</span>
+                        <span id="kpi-del-diff">Tesla leads by 174x</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: ASP -->
+                <div class="kpi-card" id="kpi-asp">
+                    <div class="kpi-card-header">
+                        <span class="kpi-title">Average Selling Price (ASP)</span>
+                        <div class="kpi-icon"><i class="fa-solid fa-tag"></i></div>
+                    </div>
+                    <div class="kpi-comparative-container">
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                    class="brand-logo-img tesla-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-asp-tesla">$54,596</span>
+                        </div>
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                    class="brand-logo-img lucid-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-asp-lucid">$78,883</span>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span>Revenue per Delivery</span>
+                        <span id="kpi-asp-diff" style="color: var(--lucid-gold);">Lucid +$24,287</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: GROSS MARGIN -->
+                <div class="kpi-card" id="kpi-margin">
+                    <div class="kpi-card-header">
+                        <span class="kpi-title">Gross Margin (%)</span>
+                        <div class="kpi-icon"><i class="fa-solid fa-chart-line-down"></i></div>
+                    </div>
+                    <div class="kpi-comparative-container">
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                    class="brand-logo-img tesla-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-gm-tesla">16.8%</span>
+                        </div>
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                    class="brand-logo-img lucid-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-gm-lucid">-139.0%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span>Production Gross Profitability</span>
+                        <span id="kpi-gm-diff">Tesla positive</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: WORKFORCE EFFICIENCY -->
+                <div class="kpi-card" id="kpi-workforce">
+                    <div class="kpi-card-header">
+                        <span class="kpi-title">Deliveries Per Employee</span>
+                        <div class="kpi-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    </div>
+                    <div class="kpi-comparative-container">
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                    class="brand-logo-img tesla-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-wf-tesla">14.74</span>
+                        </div>
+                        <div class="kpi-company-row">
+                            <span class="company-label-tag">
+                                <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                    class="brand-logo-img lucid-logo-img-style">
+                            </span>
+                            <span class="kpi-number" id="kpi-wf-lucid">1.44</span>
+                        </div>
+                    </div>
+                    <div class="kpi-footer">
+                        <span>Vehicles / Headcount EOY</span>
+                        <span id="kpi-wf-diff">Tesla leads by 10.2x</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CHART TABS AREA -->
+        <section class="chart-tabs-section" id="visualizations">
+            <div class="tab-menu" id="visuals-tab-list">
+                <button class="tab-btn active" onclick="switchTab(event, 'volume')">Volume & Growth</button>
+                <button class="tab-btn" onclick="switchTab(event, 'revenue')">Revenue & Profit Margins</button>
+                <button class="tab-btn" onclick="switchTab(event, 'rd')">R&D Intensity</button>
+                <button class="tab-btn" onclick="switchTab(event, 'operations')">Operational Metrics</button>
+                <button class="tab-btn" onclick="switchTab(event, 'valuation')">Market Cap Valuation</button>
+            </div>
+
+            <!-- TAB 1: VOLUME -->
+            <div id="volume" class="tab-pane active">
+                <div class="pane-grid">
+                    <div class="chart-wrapper">
+                        <img src="data/processed/fig_delivery_growth.png"
+                            alt="Delivery Volume & YoY Growth Trend Chart">
+                    </div>
+                    <div class="commentary-content">
+                        <h3 class="commentary-title">EV Delivery Growth Curves</h3>
+                        <div class="commentary-body">
+                            <p>
+                                The visualization contrasts the absolute volumes and growth trends between 2019 and
+                                2024. Tesla displays standard S-curve dynamics: rapid early expansion followed by growth
+                                normalization. Its YoY delivery growth decelerated from a peak of **87.4% in 2021** to
+                                **-1.1% in 2024**.
+                            </p>
+                            <p>
+                                Lucid, on the other hand, exhibits hyper-growth rates in percentage terms (e.g. **+3395%
+                                in 2022** and **+70.7% in 2024**) because it starts from a extremely small base of **125
+                                cars in 2021**. However, its overall volume in 2024 (10,241 cars) indicates they are
+                                still finding their footing.
+                            </p>
+                            <div class="insight-box">
+                                <h4>Data Analyst Insight</h4>
+                                <p>Tesla's delivery decline in 2024 is the first of its kind, signifying a saturated
+                                    market in its current pricing class and a clear need for the next-generation $25k
+                                    compact platform.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: REVENUE -->
+            <div id="revenue" class="tab-pane">
+                <div class="pane-grid">
+                    <div class="chart-wrapper">
+                        <img src="data/processed/fig_revenue_margin.png"
+                            alt="Revenue and Profit Gross Margins Trend Chart">
+                    </div>
+                    <div class="commentary-content">
+                        <h3 class="commentary-title">Topline Trends & Gross Margins</h3>
+                        <div class="commentary-body">
+                            <p>
+                                Tesla's revenue reached **$97.69 Billion in 2024** showing highly stable topline
+                                performance, but gross margins fell to **16.8%** from a peak of **25.6% in 2022**. This
+                                highlights the impact of aggressive retail price cuts.
+                            </p>
+                            <p>
+                                Lucid’s margins represent the difficult economics of boutique manufacturing. In 2021,
+                                they suffered a **-1,734% gross margin**. This has improved steadily to **-139% in
+                                2024** and is heading to **-80.4% in 2025**. While the path is positive, Lucid continues
+                                to experience cash burn on every unit assembled.
+                            </p>
+                            <div class="insight-box">
+                                <h4>Data Analyst Insight</h4>
+                                <p>Lucid's positive trend in margin reduction indicates improving plant utilization and
+                                    material cost reduction, though they require at least 30,000+ units of annual output
+                                    to target positive gross margins.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: RD -->
+            <div id="rd" class="tab-pane">
+                <div class="pane-grid">
+                    <div class="chart-wrapper">
+                        <img src="data/processed/fig_rd_intensity.png"
+                            alt="R&D Expense and Intensity Percentage of Revenue Chart">
+                    </div>
+                    <div class="commentary-content">
+                        <h3 class="commentary-title">Research & Development Intensity</h3>
+                        <div class="commentary-body">
+                            <p>
+                                A major differentiator in business models is R&D intensity (R&D spend as a percentage of
+                                revenue). Tesla spent a highly optimized **4.7% of its revenue ($4.6 Billion)** on R&D
+                                in 2024, demonstrating maturity and large scale.
+                            </p>
+                            <p>
+                                Lucid, needing to develop new platforms (Air, Gravity) and core motor technology from
+                                scratch, allocated **90.9% of its revenue ($735 Million)** to R&D in 2024. While the
+                                cash amount is a fraction of Tesla’s, R&D intensity represents a heavy drag on profit
+                                timelines.
+                            </p>
+                            <div class="insight-box">
+                                <h4>Data Analyst Insight</h4>
+                                <p>Early stage companies must frontload massive technological capital. Lucid's R&D spend
+                                    will remain elevated as they finalize production lines for the Gravity SUV and
+                                    mid-size platforms.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: OPERATIONS -->
+            <div id="operations" class="tab-pane">
+                <div class="pane-grid">
+                    <div class="chart-wrapper">
+                        <img src="data/processed/fig_workforce_productivity.png"
+                            alt="Workforce Productivity Deliveries Per Employee Chart">
+                    </div>
+                    <div class="commentary-content">
+                        <h3 class="commentary-title">Operations & Manufacturing Logistics</h3>
+                        <div class="commentary-body">
+                            <p>
+                                Operational productivity is benchmarked via annual deliveries per employee. Tesla is a
+                                production powerhouse, with **14.74 deliveries per employee** in 2024. This is supported
+                                by custom automated production systems.
+                            </p>
+                            <p>
+                                Lucid achieved **1.44 deliveries per employee** in 2024. This reflects the underutilized
+                                capacity of its AMP-1 assembly plant in Arizona. Lucid's lower headcount density makes
+                                fixed labor cost absorption difficult.
+                            </p>
+                            <div class="insight-box">
+                                <h4>Data Analyst Insight</h4>
+                                <p>Manufacturing efficiency is a game of scale. Tesla's gigafactory design principles
+                                    create a massive productivity multiplier that is currently ten times higher than
+                                    Lucid's boutique process.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: VALUATION -->
+            <div id="valuation" class="tab-pane">
+                <div class="pane-grid">
+                    <div class="chart-wrapper">
+                        <img src="data/processed/fig_valuation.png" alt="Market Cap Valuation Comparisons Chart">
+                    </div>
+                    <div class="commentary-content">
+                        <h3 class="commentary-title">Market Cap & Valuation Multiples</h3>
+                        <div class="commentary-body">
+                            <p>
+                                Valuation profiles show divergent expectations. Tesla closed 2024 with a valuation of
+                                **$1.30 Trillion**, which equates to an implied value of **$726,572 per car delivered**.
+                                This represents investor premium for AI, robotics, and energy infrastructure.
+                            </p>
+                            <p>
+                                Lucid ended 2024 at a **$6.4 Billion valuation**, corresponding to **$624,939 per
+                                delivery**. Lucid's valuation is strongly correlated with capital infusions from Saudi
+                                Arabia’s Public Investment Fund, which supports its long-term runway.
+                            </p>
+                            <div class="insight-box">
+                                <h4>Data Analyst Insight</h4>
+                                <p>Both companies command valuations that are decoupled from traditional automaker
+                                    multiples (e.g. valuation per car of $10,000-$15,000 for GM or Toyota), signaling
+                                    their status as tech-centric growth assets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DATA TABLE -->
+        <section class="table-section" id="raw-data-table">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;"><i class="fa-solid fa-table"></i> Benchmarking Raw
+                Data</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Company</th>
+                            <th>Deliveries</th>
+                            <th>Revenue ($M)</th>
+                            <th>Gross Margin</th>
+                            <th>Net Margin</th>
+                            <th>ASP (USD)</th>
+                            <th>YoY Delivery Growth</th>
+                            <th>R&D % Revenue</th>
+                            <th>Employees</th>
+                            <th>Market Cap ($B)</th>
+                            <th>Deliv. / 1K Employees</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metrics-tbody">
+                        <tr>
+                            <td>2024</td>
+                            <td>
+                                <span class="badge-company tesla-badge">
+                                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                        class="brand-logo-img tesla-logo-img-style">
+                                </span>
+                            </td>
+                            <td>1,789,226</td>
+                            <td>$97,690</td>
+                            <td>16.8%</td>
+                            <td>7.4%</td>
+                            <td>$54,596</td>
+                            <td class="down-trend">-1.1%</td>
+                            <td>4.7%</td>
+                            <td>121,371</td>
+                            <td>$1,300.0</td>
+                            <td>14,742</td>
+                        </tr>
+                        <tr>
+                            <td>2024</td>
+                            <td>
+                                <span class="badge-company lucid-badge">
+                                    <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                        class="brand-logo-img lucid-logo-img-style">
+                                </span>
+                            </td>
+                            <td>10,241</td>
+                            <td>$807.8</td>
+                            <td>-139.0%</td>
+                            <td>-361.5%</td>
+                            <td>$78,883</td>
+                            <td class="up-trend">+70.7%</td>
+                            <td>90.9%</td>
+                            <td>7,100</td>
+                            <td>$6.4</td>
+                            <td>1,442</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>
+                                <span class="badge-company tesla-badge">
+                                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                        class="brand-logo-img tesla-logo-img-style">
+                                </span>
+                            </td>
+                            <td>1,808,581</td>
+                            <td>$96,773</td>
+                            <td>18.2%</td>
+                            <td>15.5%</td>
+                            <td>$53,507</td>
+                            <td class="up-trend">+37.7%</td>
+                            <td>4.1%</td>
+                            <td>140,473</td>
+                            <td>$789.5</td>
+                            <td>12,875</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>
+                                <span class="badge-company lucid-badge">
+                                    <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                        class="brand-logo-img lucid-logo-img-style">
+                                </span>
+                            </td>
+                            <td>6,001</td>
+                            <td>$595.3</td>
+                            <td>-223.2%</td>
+                            <td>-474.9%</td>
+                            <td>$99,200</td>
+                            <td class="up-trend">+37.4%</td>
+                            <td>115.7%</td>
+                            <td>8,770</td>
+                            <td>$7.5</td>
+                            <td>684</td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>
+                                <span class="badge-company tesla-badge">
+                                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                        class="brand-logo-img tesla-logo-img-style">
+                                </span>
+                            </td>
+                            <td>1,313,851</td>
+                            <td>$81,462</td>
+                            <td>25.6%</td>
+                            <td>15.4%</td>
+                            <td>$62,001</td>
+                            <td class="up-trend">+40.3%</td>
+                            <td>3.8%</td>
+                            <td>127,855</td>
+                            <td>$389.3</td>
+                            <td>10,276</td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>
+                                <span class="badge-company lucid-badge">
+                                    <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                        class="brand-logo-img lucid-logo-img-style">
+                                </span>
+                            </td>
+                            <td>4,369</td>
+                            <td>$608.2</td>
+                            <td>-223.8%</td>
+                            <td>-322.1%</td>
+                            <td>$139,184</td>
+                            <td class="up-trend">+3,395.2%</td>
+                            <td>99.8%</td>
+                            <td>10,423</td>
+                            <td>$7.0</td>
+                            <td>419</td>
+                        </tr>
+                        <tr>
+                            <td>2021</td>
+                            <td>
+                                <span class="badge-company tesla-badge">
+                                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                        class="brand-logo-img tesla-logo-img-style">
+                                </span>
+                            </td>
+                            <td>936,222</td>
+                            <td>$53,823</td>
+                            <td>25.4%</td>
+                            <td>10.3%</td>
+                            <td>$57,490</td>
+                            <td class="up-trend">+87.4%</td>
+                            <td>4.8%</td>
+                            <td>99,290</td>
+                            <td>$1,061.0</td>
+                            <td>9,429</td>
+                        </tr>
+                        <tr>
+                            <td>2021</td>
+                            <td>
+                                <span class="badge-company lucid-badge">
+                                    <img src="data/processed/lucid_logo.png" alt="Lucid Logo"
+                                        class="brand-logo-img lucid-logo-img-style">
+                                </span>
+                            </td>
+                            <td>125</td>
+                            <td>$26.3</td>
+                            <td>-1,734.6%</td>
+                            <td>-4,707.2%</td>
+                            <td>$210,400</td>
+                            <td>-</td>
+                            <td>1,866.3%</td>
+                            <td>4,714</td>
+                            <td>$36.0</td>
+                            <td>27</td>
+                        </tr>
+                        <tr>
+                            <td>2020</td>
+                            <td>
+                                <span class="badge-company tesla-badge">
+                                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                        class="brand-logo-img tesla-logo-img-style">
+                                </span>
+                            </td>
+                            <td>499,647</td>
+                            <td>$31,536</td>
+                            <td>21.0%</td>
+                            <td>2.3%</td>
+                            <td>$63,118</td>
+                            <td class="up-trend">+35.9%</td>
+                            <td>4.7%</td>
+                            <td>70,757</td>
+                            <td>$658.0</td>
+                            <td>7,061</td>
+                        </tr>
+                        <tr>
+                            <td>2019</td>
+                            <td>
+                                <span class="badge-company tesla-badge">
+                                    <img src="data/processed/tesla_logo.png" alt="Tesla Logo"
+                                        class="brand-logo-img tesla-logo-img-style">
+                                </span>
+                            </td>
+                            <td>367,656</td>
+                            <td>$24,578</td>
+                            <td>16.6%</td>
+                            <td>-3.5%</td>
+                            <td>$66,849</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>48,016</td>
+                            <td>$75.8</td>
+                            <td>7,656</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FOOTER & AUTHOR PROFILE -->
+        <footer id="main-footer">
+            <div class="footer-grid">
+                <div class="footer-profile" id="author-card">
+                    <div class="profile-avatar">BK</div>
+                    <div class="profile-info">
+                        <h3>Bidhu Kar</h3>
+                        <p>Sr Data Analyst | Expoloratory Data Analysis | EV Sales Analysis</p>
+                        <p style="margin-top: 0.25rem; font-size: 0.8rem; color: var(--text-muted);">
+                            Analyzing industrial market dynamics through Python, SQL, Tableau, and financial modeling.
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-nav">
+                        <a href="https://github.com/BidhuKar" target="_blank" aria-label="GitHub Profile"><i
+                                class="fa-brands fa-github fa-lg"></i></a>
+                        <a href="https://www.linkedin.com/in/bidhu-kar/" target="_blank"
+                            aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in fa-lg"></i></a>
+                        <a href="https://github.com/BidhuKar/tesla-v-lucid-sales-analysis" target="_blank"
+                            aria-label="Project Repository"><i class="fa-solid fa-code-branch fa-lg"></i></a>
+                    </div>
+                    <span class="copyright-text">&copy; 2026 Bidhu Kar. Sr Data Analyst.</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- PIPELINE MODAL OVERLAY -->
+    <div id="pipeline-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <h2>dbt-Unified SQL & Python Pipeline</h2>
+                    <p>Interactive end-to-end data transformation & analysis map</p>
+                </div>
+                <button class="close-btn" onclick="closePipelineModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body-layout">
+                <div class="pipeline-viz-container">
+                    <svg viewBox="0 0 320 540" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="max-height: 480px;">
+                        <defs>
+                            <linearGradient id="arrowGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="var(--primary-accent)" stop-opacity="0.8"/>
+                                <stop offset="100%" stop-color="var(--lucid-gold)" stop-opacity="0.8"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Connecting Flow Lines -->
+                        <path d="M160,80 L160,130" stroke="url(#arrowGrad)" stroke-width="2.5" fill="none" class="pipeline-arrow" />
+                        <path d="M160,190 L160,240" stroke="url(#arrowGrad)" stroke-width="2.5" fill="none" class="pipeline-arrow" />
+                        <path d="M160,300 L160,350" stroke="url(#arrowGrad)" stroke-width="2.5" fill="none" class="pipeline-arrow" />
+                        <path d="M160,410 L160,460" stroke="url(#arrowGrad)" stroke-width="2.5" fill="none" class="pipeline-arrow" />
+
+                        <!-- Node 1: Raw Ingestion -->
+                        <g class="pipeline-node active" id="node-ingestion" onclick="selectPipelineNode('ingestion')">
+                            <rect x="40" y="20" width="240" height="60" rx="12" stroke-width="1.5" />
+                            <circle cx="70" cy="50" r="16" fill="hsla(355, 60%, 45%, 0.08)" />
+                            <foreignObject x="61" y="41" width="18" height="18">
+                                <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 13px; color: var(--tesla-red);">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                                </div>
+                            </foreignObject>
+                            <text x="100" y="46" font-family="'Outfit', sans-serif" font-size="13" font-weight="600" fill="var(--text-primary)">1. Raw Ingestion</text>
+                            <text x="100" y="62" font-family="'Inter', sans-serif" font-size="10.5" fill="var(--text-muted)">CSV Ingest & Setup</text>
+                        </g>
+
+                        <!-- Node 2: SQL Transformations -->
+                        <g class="pipeline-node" id="node-sql" onclick="selectPipelineNode('sql')">
+                            <rect x="40" y="130" width="240" height="60" rx="12" stroke-width="1.5" />
+                            <circle cx="70" cy="160" r="16" fill="hsla(145, 20%, 40%, 0.08)" />
+                            <foreignObject x="61" y="151" width="18" height="18">
+                                <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 13px; color: var(--primary-accent);">
+                                    <i class="fa-solid fa-code-branch"></i>
+                                </div>
+                            </foreignObject>
+                            <text x="100" y="156" font-family="'Outfit', sans-serif" font-size="13" font-weight="600" fill="var(--text-primary)">2. dbt SQL Transform</text>
+                            <text x="100" y="172" font-family="'Inter', sans-serif" font-size="10.5" fill="var(--text-muted)">Calculated KPI Metrics</text>
+                        </g>
+
+                        <!-- Node 3: Processed Unified Store -->
+                        <g class="pipeline-node" id="node-store" onclick="selectPipelineNode('store')">
+                            <rect x="40" y="240" width="240" height="60" rx="12" stroke-width="1.5" />
+                            <circle cx="70" cy="270" r="16" fill="hsla(38, 55%, 45%, 0.08)" />
+                            <foreignObject x="61" y="261" width="18" height="18">
+                                <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 13px; color: var(--lucid-gold);">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                            </foreignObject>
+                            <text x="100" y="266" font-family="'Outfit', sans-serif" font-size="13" font-weight="600" fill="var(--text-primary)">3. Processed Store</text>
+                            <text x="100" y="282" font-family="'Inter', sans-serif" font-size="10.5" fill="var(--text-muted)">Unified Metrics CSV</text>
+                        </g>
+
+                        <!-- Node 4: Python Analysis -->
+                        <g class="pipeline-node" id="node-python" onclick="selectPipelineNode('python')">
+                            <rect x="40" y="350" width="240" height="60" rx="12" stroke-width="1.5" />
+                            <circle cx="70" cy="380" r="16" fill="hsla(210, 30%, 25%, 0.08)" />
+                            <foreignObject x="61" y="371" width="18" height="18">
+                                <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 13px; color: var(--lucid-navy);">
+                                    <i class="fa-brands fa-python"></i>
+                                </div>
+                            </foreignObject>
+                            <text x="100" y="376" font-family="'Outfit', sans-serif" font-size="13" font-weight="600" fill="var(--text-primary)">4. Python EDA & Notebook</text>
+                            <text x="100" y="392" font-family="'Inter', sans-serif" font-size="10.5" fill="var(--text-muted)">Seaborn Chart Gen</text>
+                        </g>
+
+                        <!-- Node 5: Presentation Layer -->
+                        <g class="pipeline-node" id="node-presentation" onclick="selectPipelineNode('presentation')">
+                            <rect x="40" y="460" width="240" height="60" rx="12" stroke-width="1.5" />
+                            <circle cx="70" cy="490" r="16" fill="hsla(145, 45%, 38%, 0.08)" />
+                            <foreignObject x="61" y="481" width="18" height="18">
+                                <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 13px; color: var(--success);">
+                                    <i class="fa-solid fa-display"></i>
+                                </div>
+                            </foreignObject>
+                            <text x="100" y="486" font-family="'Outfit', sans-serif" font-size="13" font-weight="600" fill="var(--text-primary)">5. Presentation Layer</text>
+                            <text x="100" y="502" font-family="'Inter', sans-serif" font-size="10.5" fill="var(--text-muted)">Interactive Dashboard</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="pipeline-details-panel">
+                    <div id="pipeline-detail-content">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLIENT SIDE INTERACTIVITY SCRIPT -->
+    <script>
+        // Data Store for Interactive KPI Cards
+        const yearlyData = {
+            2021: {
+                delTesla: "936,222",
+                delLucid: "125",
+                delDiff: "Tesla leads by 7,490x",
+                aspTesla: "$57,490",
+                aspLucid: "$210,400",
+                aspDiff: "Lucid +$152,910",
+                gmTesla: "25.4%",
+                gmLucid: "-1,734.6%",
+                gmDiff: "Tesla positive",
+                wfTesla: "9.43",
+                wfLucid: "0.03",
+                wfDiff: "Tesla leads by 314x"
+            },
+            2022: {
+                delTesla: "1,313,851",
+                delLucid: "4,369",
+                delDiff: "Tesla leads by 301x",
+                aspTesla: "$62,001",
+                aspLucid: "$139,184",
+                aspDiff: "Lucid +$77,183",
+                gmTesla: "25.6%",
+                gmLucid: "-223.8%",
+                gmDiff: "Tesla positive",
+                wfTesla: "10.28",
+                wfLucid: "0.42",
+                wfDiff: "Tesla leads by 24.5x"
+            },
+            2023: {
+                delTesla: "1,808,581",
+                delLucid: "6,001",
+                delDiff: "Tesla leads by 301x",
+                aspTesla: "$53,507",
+                aspLucid: "$99,200",
+                aspDiff: "Lucid +$45,693",
+                gmTesla: "18.2%",
+                gmLucid: "-223.2%",
+                gmDiff: "Tesla positive",
+                wfTesla: "12.88",
+                wfLucid: "0.68",
+                wfDiff: "Tesla leads by 18.9x"
+            },
+            2024: {
+                delTesla: "1,789,226",
+                delLucid: "10,241",
+                delDiff: "Tesla leads by 174x",
+                aspTesla: "$54,596",
+                aspLucid: "$78,883",
+                aspDiff: "Lucid +$24,287",
+                gmTesla: "16.8%",
+                gmLucid: "-139.0%",
+                gmDiff: "Tesla positive",
+                wfTesla: "14.74",
+                wfLucid: "1.44",
+                wfDiff: "Tesla leads by 10.2x"
+            }
+        };
+
+        // Update year function for KPI selection
+        function updateYear(year) {
+            // Manage active buttons styling
+            const buttons = document.querySelectorAll('#year-filters .year-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Fetch and update data content
+            const data = yearlyData[year];
+            if (data) {
+                // Total Deliveries
+                document.getElementById('kpi-del-tesla').innerText = data.delTesla;
+                document.getElementById('kpi-del-lucid').innerText = data.delLucid;
+                document.getElementById('kpi-del-diff').innerText = data.delDiff;
+
+                // ASP
+                document.getElementById('kpi-asp-tesla').innerText = data.aspTesla;
+                document.getElementById('kpi-asp-lucid').innerText = data.aspLucid;
+                document.getElementById('kpi-asp-diff').innerText = data.aspDiff;
+
+                // Gross Margin
+                document.getElementById('kpi-gm-tesla').innerText = data.gmTesla;
+                document.getElementById('kpi-gm-lucid').innerText = data.gmLucid;
+                document.getElementById('kpi-gm-diff').innerText = data.gmDiff;
+
+                // Workforce Efficiency
+                document.getElementById('kpi-wf-tesla').innerText = data.wfTesla;
+                document.getElementById('kpi-wf-lucid').innerText = data.wfLucid;
+                document.getElementById('kpi-wf-diff').innerText = data.wfDiff;
+            }
+        }
+
+        // Tab switcher function
+        function switchTab(evt, tabId) {
+            // Hide all tab panes
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            tabPanes.forEach(pane => pane.classList.remove('active'));
+
+            // Deactivate all tab buttons
+            const tabButtons = document.querySelectorAll('#visuals-tab-list .tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Show active pane & set button active
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Pipeline Modal System & Interactive Data
+        const pipelineData = {
+            ingestion: {
+                title: "1. Raw Data Ingestion",
+                icon: "fa-solid fa-cloud-arrow-down",
+                desc: "Operational metrics compiled directly from Tesla & Lucid annual investor presentations. Includes historical production capacity, vehicle delivery volumes, gross revenues, and company headcounts from 2019 to 2025.",
+                inputs: "Company Financial Statements (2019-2025)",
+                outputs: "Raw CSV Files (tesla_annual_raw.csv, lucid_annual_raw.csv)",
+                files: [
+                    { name: "tesla_annual_raw.csv", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/data/raw/tesla_annual_raw.csv" },
+                    { name: "lucid_annual_raw.csv", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/data/raw/lucid_annual_raw.csv" }
+                ]
+            },
+            sql: {
+                title: "2. SQL KPI Schema & Transformations",
+                icon: "fa-solid fa-code-branch",
+                desc: "Relational table structures created in SQLite. Transformation queries load the raw records, normalize variables, compute year-over-year operational statistics, and compute derived financial fields like Average Selling Price (ASP) and gross margins.",
+                inputs: "Raw CSV Files loaded into SQLite",
+                outputs: "Aggregated KPI Tables & SQL Views",
+                files: [
+                    { name: "create_tables.sql", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/sql/create_tables.sql" },
+                    { name: "derived_metrics.sql", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/sql/derived_metrics.sql" }
+                ]
+            },
+            store: {
+                title: "3. Processed Unified Store",
+                icon: "fa-solid fa-database",
+                desc: "The single, cleaned CSV source of truth representing aggregated yearly metrics across both companies. Structured explicitly for quick data frame ingestion, python analytics, and visual report loading.",
+                inputs: "SQLite Views / Transformed Schema",
+                outputs: "company_yearly_metrics.csv",
+                files: [
+                    { name: "company_yearly_metrics.csv", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/data/processed/company_yearly_metrics.csv" }
+                ]
+            },
+            python: {
+                title: "4. Python EDA & Chart Assets",
+                icon: "fa-brands fa-python",
+                desc: "Loads the processed store CSV in Python. Runs Exploratory Data Analysis (EDA), calculates comparative indices (e.g., R&D spend vs Revenue efficiency, Workforce productivity), and generates Matplotlib/Seaborn graphics.",
+                inputs: "company_yearly_metrics.csv",
+                outputs: "6 Static Analysis Charts (PNG formats)",
+                files: [
+                    { name: "01_tesla_lucid_analysis.ipynb", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/python/01_tesla_lucid_analysis.ipynb" }
+                ]
+            },
+            presentation: {
+                title: "5. Presentation Layer",
+                icon: "fa-solid fa-display",
+                desc: "A responsive portfolio dashboard and rewritten professional analyst markdown documentation. Visualizes the financial data, integrates the matplotlib charts dynamically, and features an interactive year toggle filter and analysis tab menu.",
+                inputs: "company_yearly_metrics.csv + Generated Charts + Logos",
+                outputs: "index.html & README.md",
+                files: [
+                    { name: "index.html", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/index.html" },
+                    { name: "README.md", path: "/Users/bbkar/Documents/New Projects/tesla-v-lucid-sales-analysis/README.md" }
+                ]
+            }
+        };
+
+        function selectPipelineNode(nodeId) {
+            // Deactivate all nodes
+            const nodes = document.querySelectorAll('.pipeline-node');
+            nodes.forEach(n => n.classList.remove('active'));
+
+            // Activate selected node
+            const activeNode = document.getElementById('node-' + nodeId);
+            if (activeNode) activeNode.classList.add('active');
+
+            // Get node data
+            const data = pipelineData[nodeId];
+            if (!data) return;
+
+            // Build files HTML
+            let filesHTML = '';
+            if (data.files && data.files.length > 0) {
+                filesHTML = `
+                    <div class="detail-files-title">Key Artifacts & Source Files</div>
+                    <ul class="detail-files-list">
+                        ${data.files.map(f => `
+                            <li class="detail-file-item">
+                                <a href="file://${f.path}" title="Open file in local environment">
+                                    <i class="fa-solid fa-file-code"></i> ${f.name}
+                                </a>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+            }
+
+            // Build full content HTML
+            const html = `
+                <div class="detail-title">
+                    <i class="${data.icon}" style="color: var(--primary-accent);"></i> ${data.title}
+                </div>
+                <div class="detail-desc">${data.desc}</div>
+                <div class="detail-meta">
+                    <p style="margin-bottom: 0.4rem;"><strong>Inputs:</strong> ${data.inputs}</p>
+                    <p><strong>Outputs:</strong> ${data.outputs}</p>
+                </div>
+                ${filesHTML}
+            `;
+
+            document.getElementById('pipeline-detail-content').innerHTML = html;
+        }
+
+        function openPipelineModal() {
+            const modal = document.getElementById('pipeline-modal');
+            modal.classList.add('active');
+            selectPipelineNode('ingestion');
+        }
+
+        function closePipelineModal() {
+            const modal = document.getElementById('pipeline-modal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal on click outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('pipeline-modal');
+            if (event.target === modal) {
+                closePipelineModal();
+            }
+        });
+
+        // Constellation canvas logic for magical Zen feeling
+        const canvas = document.getElementById('constellation-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = 45;
+        const connectionDistance = 110;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = 0 - Math.random() * 20; // Start off screen top
+                this.vx = (Math.random() - 0.5) * 0.15;
+                this.vy = Math.random() * 0.2 + 0.1; // Slowly float down
+                this.radius = Math.random() * 1.5 + 0.8;
+                this.alpha = Math.random() * 0.4 + 0.15;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                // Reset if they float off bottom or sides
+                if (this.y > canvas.height || this.x < 0 || this.x > canvas.width) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(120, 110, 90, ${this.alpha})`; /* Soft sand color */
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        const alpha = (1 - dist / connectionDistance) * 0.08;
+                        ctx.strokeStyle = `rgba(120, 110, 90, ${alpha})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            
+            // Update and draw particles
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+
+</html>

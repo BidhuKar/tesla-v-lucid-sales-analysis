@@ -1,0 +1,6 @@
+year,company,total_deliveries,total_production,revenue_usd_millions,gross_profit_usd_millions,net_income_usd_millions,operating_income_usd_millions,r_and_d_expense_usd_millions,capex_usd_millions,employees,market_cap_usd_billions_eoy,air_pure_deliveries,air_grand_touring_deliveries,air_touring_deliveries,air_sapphire_deliveries,gravity_deliveries
+2021,Lucid,125,520,26.3,-456.7,-1238.5,-1246.1,490.9,1025.5,4714,36.0,125,0,0,0,0
+2022,Lucid,4369,7180,608.2,-1361.3,-1959.0,-1941.9,607.3,1505.8,10423,7.0,1649,2060,660,0,0
+2023,Lucid,6001,8428,595.3,-1328.7,-2827.2,-2774.1,688.5,1533.5,8770,7.5,2200,2400,1401,0,0
+2024,Lucid,10241,9029,807.8,-1123.0,-2920.0,-2861.0,735.0,1208.0,7100,6.4,3200,3500,2800,741,0
+2025,Lucid,13670,14000,1120.0,-900.0,-2500.0,-2450.0,780.0,1100.0,8200,7.8,3800,4500,3500,1200,670
