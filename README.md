@@ -2,7 +2,7 @@
 > A complete data analytics project comparing Tesla and Lucid Motors across deliveries, revenue, profitability, R&D investment, and market valuation — from raw data to SQL, Python, and Tableau.
 
 ---
-
+Project portfolio page: https://bidhukar.github.io/tesla-v-lucid-sales-analysis/
 ## 📁 Project Structure
 
 ```
